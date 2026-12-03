@@ -1,5 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_NAME } from '../config/site';
+import { SITE_NAME, SITE_MISSION } from '../config/site';
 ---
-<BaseLayout title={`O projekcie — ${SITE_NAME}`} description={`Czym jest ${SITE_NAME}: niezależny projekt o kryptowalutach, psychologii inwestowania i zachowaniach uczestników rynku.`}><section class="about-page wrap"><a class="back-link" href="/">← STRONA GŁÓWNA</a><span class="eyebrow">MANIFEST / {SITE_NAME}</span><h1>Nie przewidujemy rynku.<br/><em>Próbujemy go zrozumieć.</em></h1><div class="about-copy"><p>{SITE_NAME} to niezależny projekt o kryptowalutach, psychologii inwestowania i zachowaniach uczestników rynku.</p><p>Interesuje nas nie tylko to, co robi cena. Interesuje nas, dlaczego ludzie podejmują określone decyzje, jak działa tłum i dlaczego emocje potrafią być droższe niż prowizje.</p><h2>Nasze zasady</h2><ul><li>Oddzielamy fakty od opinii.</li><li>Nie obiecujemy zysków i nie sprzedajemy pewności.</li><li>Podajemy źródła przy twierdzeniach dotyczących danych i wydarzeń.</li><li>Traktujemy psychologię rynku jako narzędzie zrozumienia, nie wyrocznię.</li></ul><p class="disclaimer">Treści na stronie mają charakter edukacyjny i publicystyczny. Nie stanowią porady inwestycyjnej, rekomendacji ani oferty nabycia instrumentów finansowych.</p></div></section></BaseLayout>
+<BaseLayout title={`O projekcie — ${SITE_NAME}`} description={`${SITE_MISSION} ${SITE_NAME} — niezależny magazyn analityczny o psychologii rynku, mechanizmach finansowych i gospodarce.`}>
+  <section class="about-page wrap">
+    <a class="back-link" href="/">← STRONA GŁÓWNA</a>
+    <span class="eyebrow">NASZA MISJA / {SITE_NAME}</span>
+    <h1>Zrozumieć rynek,<br/><em>zanim spróbujesz go przewidzieć.</em></h1>
+    <div class="about-copy">
+      <p>Rynek to nie tylko liczby. To ludzie, emocje, interesy i mechanizmy, które wpływają na decyzje milionów uczestników.</p>
+      <p>{SITE_NAME} powstało, aby analizować te mechanizmy, oddzielać fakty od narracji i pomagać czytelnikom samodzielnie rozumieć świat finansów.</p>
+      <p><strong>Nie przewidujemy przyszłości. Pomagamy ją lepiej rozumieć.</strong></p>
+      <p>Pokazujemy to, czego nie widać na pierwszy rzut oka: psychologię tłumu, błędy poznawcze, mechanizmy spekulacji, zależności ekonomiczne i zachowania uczestników rynku.</p>
+
+      <h2>Nasze zasady</h2>
+      <ul>
+        <li><strong>Niezależność</strong> — bez naganiania na aktywa, sygnałów transakcyjnych i obietnic szybkiego zysku.</li>
+        <li><strong>Psychologia</strong> — interesuje nas człowiek stojący za decyzją inwestycyjną.</li>
+        <li><strong>Analityka</strong> — opieramy się na źródłach, danych, badaniach i argumentacji.</li>
+        <li><strong>Krytyczne myślenie</strong> — nie powielamy automatycznie popularnych narracji. Weryfikujemy je i przedstawiamy alternatywne interpretacje.</li>
+      </ul>
+      <p>Nie konkurujemy z portalami informacyjnymi szybkością publikowania wiadomości. Konkurujemy jakością analizy, kontekstem i sposobem interpretowania zjawisk.</p>
+
+      <h2>Inne pytania</h2>
+      <p>Typowy portal pyta: <em>co kupić, ile urośnie Bitcoin, co zrobi rynek?</em></p>
+      <p>My pytamy: dlaczego ludzie kupują? Co napędza wycenę aktywów? Jakie mechanizmy kierują rynkiem? Dlaczego inwestorzy popełniają te same błędy? Co kryje się za popularną narracją?</p>
+      <p><strong>Nie interesuje nas wyłącznie to, co robi rynek. Interesuje nas, dlaczego to robi.</strong></p>
+
+      <p class="disclaimer">Treści na stronie mają charakter edukacyjny i publicystyczny. Nie stanowią porady inwestycyjnej, rekomendacji ani oferty nabycia instrumentów finansowych.</p>
+    </div>
+  </section>
+</BaseLayout>

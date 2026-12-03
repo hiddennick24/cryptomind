@@ -1,0 +1,38 @@
+---
+// Strona zbiorcza dla pozycji menu łączącej kilka działów (np. Rynki i gospodarka).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { NAV, SITE_NAME } from '../../config/site';
+import { getArticles, articlesInCategory, articlesInNav, navCategories } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return NAV.filter((item) => 'hub' in item && articlesInNav(all, item).length > 0).map((item) => ({
+    params: { hub: (item as { hub: string }).hub },
+    props: {
+      item,
+      sections: navCategories(item)
+        .map((cat) => ({ cat, posts: articlesInCategory(all, cat) }))
+        .filter((s) => s.posts.length > 0),
+    },
+  }));
+}
+
+const { item, sections } = Astro.props;
+const description = 'description' in item ? item.description : undefined;
+---
+
+<BaseLayout title={`${item.label} — ${SITE_NAME}`} description={description}>
+  <section class="listing-page wrap">
+    <a class="back-link" href="/">← STRONA GŁÓWNA</a>
+    <span class="eyebrow">DZIAŁ</span>
+    <h1>{item.label}<em>.</em></h1>
+    {description && <p class="listing-intro">{description}</p>}
+    {sections.map(({ cat, posts }) => (
+      <div class="hub-section">
+        <div class="section-heading"><div><h2>{cat.name}<em>.</em></h2></div><a class="text-link" href={`/kategoria/${cat.slug}/`}>Cały dział ↗</a></div>
+        <div class="article-grid">{posts.slice(0, 6).map((article, i) => <ArticleCard article={article} index={i} />)}</div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

@@ -2,6 +2,12 @@
 title: "Dlaczego tak trudno przyznać się do błędu, gdy inwestycja traci na wartości?"
 description: "Awersja do straty, efekt utopionych kosztów i potrzeba obrony własnego ego mogą utrudniać racjonalną ocenę pozycji."
 category: "Psychologia rynku"
+format: "analiza"
+tags:
+  - awersja-do-strat
+  - utopione-koszty
+  - bledy-poznawcze
+  - emocje
 publishedAt: 2026-12-01
 readTime: "7 min"
 featured: false

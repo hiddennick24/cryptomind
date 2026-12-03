@@ -1,0 +1,14 @@
+# Nagłówki HTTP (Cloudflare static assets).
+# Pliki z odciskiem w nazwie (CSS, czcionki) nigdy się nie zmieniają — przeglądarka może je trzymać rok.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Obrazki i ikony — dzień w przeglądarce, tydzień w Cloudflare.
+/og-default.jpg
+  Cache-Control: public, max-age=86400, s-maxage=604800
+/logo-512.png
+  Cache-Control: public, max-age=86400, s-maxage=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, s-maxage=604800
+/favicon.svg
+  Cache-Control: public, max-age=86400, s-maxage=604800

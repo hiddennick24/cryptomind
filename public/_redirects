@@ -1,0 +1,4 @@
+# Stałe przekierowania (Cloudflare static assets).
+# Poprawiony slug artykułu (literówka w pierwotnym adresie).
+/artykuly/efekt-tlumy/ /artykuly/efekt-tlumu/ 301
+/artykuly/efekt-tlumy /artykuly/efekt-tlumu/ 301

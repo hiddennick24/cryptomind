@@ -1,12 +1,13 @@
 ---
+import { getCategory } from '../config/site';
 const { article, index = 0 } = Astro.props;
 const { title, description, category, publishedAt, readTime } = article.data;
 const date = publishedAt.toLocaleDateString('pl-PL',{day:'2-digit',month:'long',year:'numeric'});
-const colors = {'Psychologia rynku':'violet','Bitcoin i krypto':'orange','Mechanizmy rynku':'blue','Felietony':'green'};
+const cat = getCategory(category);
 ---
 <a class={`article-card card-${index % 3}`} href={`/artykuly/${article.id}/`}>
-  <div class="card-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-core">{category === 'Psychologia rynku' ? 'Ψ' : category === 'Bitcoin i krypto' ? '₿' : category === 'Felietony' ? '//' : '◈'}</span><span class="art-index">CM / {String(index+1).padStart(2,'0')}</span></div>
-  <div class="card-meta"><span class={`category ${colors[category]}`}>{category}</span><span>{readTime}</span></div>
+  <div class="card-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-core">{cat.icon}</span><span class="art-index">PW / {String(index+1).padStart(2,'0')}</span></div>
+  <div class="card-meta"><span class={`category ${cat.color}`}>{category}</span><span>{readTime}</span></div>
   <h3>{title}</h3><p>{description}</p>
   <div class="card-bottom"><time datetime={publishedAt.toISOString()}>{date}</time><span class="read-arrow">↗</span></div>
 </a>

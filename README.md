@@ -52,6 +52,8 @@ Jeśli pole jest wypełnione źle (np. nieistniejący dział albo temat), publik
 | Lista tematów (tagów) | `src/config/tags.ts` |
 | Adres strony (domena) | `astro.config.mjs` → `SITE_URL` |
 | Przekierowania starych adresów | `public/_redirects` |
+| Nagłówki: cache i bezpieczeństwo (CSP) | `public/_headers` — dodając zewnętrzną usługę (analityka, newsletter), dopisz jej adres do CSP |
+| Wdrożenie na Cloudflare Workers | `wrangler.jsonc` |
 
 ### Adresy
 

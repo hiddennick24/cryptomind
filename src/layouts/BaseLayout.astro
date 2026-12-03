@@ -50,12 +50,6 @@ import '../styles.css';
   </header>
   <main><slot /></main>
   <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" aria-label={`${SITE_NAME} — strona główna`}><span class="brand-mark">P<span>.</span></span><span class="brand-name">{brandFirst} <span>{brandRest.join(' ')}</span><small>PSYCHOLOGIA RYNKU</small></span></a><p>Rynek to ludzie. Nie tylko liczby. Myślenie ponad emocjami.</p><div class="footer-bottom"><span>© {new Date().getFullYear()} {SITE_NAME}</span><span>Treści edukacyjne i publicystyczne. To nie jest porada inwestycyjna.</span></div></div></footer>
-  <script is:inline>
-    const toggle=document.querySelector('.menu-toggle'); const nav=document.querySelector('.site-header nav');
-    const setOpen=(open)=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Zamknij menu':'Otwórz menu');};
-    toggle?.addEventListener('click',()=>setOpen(!nav.classList.contains('open')));
-    nav?.addEventListener('click',(e)=>{if(e.target.closest('a'))setOpen(false);});
-    document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);toggle.focus();}});
-  </script>
+  <script is:inline src="/js/menu.js" defer></script>
 </body>
 </html>

@@ -12,3 +12,15 @@
   Cache-Control: public, max-age=86400, s-maxage=604800
 /favicon.svg
   Cache-Control: public, max-age=86400, s-maxage=604800
+
+# Bezpieczeństwo — dla wszystkich stron.
+# CSP: strona może ładować skrypty, style, czcionki i obrazki tylko z własnego serwera.
+# Jeśli kiedyś dodasz zewnętrzną usługę (np. analitykę, newsletter), trzeba ją tu dopisać.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin

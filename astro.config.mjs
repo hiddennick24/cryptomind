@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Docelowy adres serwisu. Przy przejściu na własną domenę zmień tylko tę wartość
 // (canonical, sitemap i robots.txt są z niej generowane).
-const SITE_URL = 'https://cryptomind.hiddennick24.workers.dev';
+const SITE_URL = 'https://pozawykresem.hiddennick24.workers.dev';
 
 export default defineConfig({
   site: SITE_URL,

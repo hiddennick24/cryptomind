@@ -2,7 +2,7 @@
 
 > Dawniej robocza nazwa CRYPTOMIND (repozytorium i adres workers.dev pozostały bez zmian).
 
-Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez bazy danych i bez płatnego CMS. Wdrażany na Cloudflare Workers (static assets): https://cryptomind.hiddennick24.workers.dev
+Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez bazy danych i bez płatnego CMS. Wdrażany na Cloudflare Workers (static assets): https://pozawykresem.hiddennick24.workers.dev
 
 ## Co jest w projekcie
 

@@ -13,6 +13,10 @@ const ld = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
 // Menu pokazuje tylko pozycje, które mają artykuły (konfiguracja: src/config/site.ts → NAV).
 const nav = visibleNav(await getArticles());
 const [brandFirst, ...brandRest] = SITE_NAME.split(' ');
+// Czcionki z własnego serwera (szybciej i bez wysyłania danych czytelników do Google).
+import '@fontsource-variable/manrope';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
 import '../styles.css';
 ---
 <!doctype html>
@@ -33,7 +37,7 @@ import '../styles.css';
   <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — RSS`} href="/rss.xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {ld.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <slot name="head" />
 </head>
 <body>

@@ -1,37 +1,32 @@
-
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import { CATEGORIES, SITE_NAME } from '../../config/site';
 
+// Strony powstają tylko dla kategorii, w których są artykuły.
+// Pusta kategoria nie ma strony (brak pustych stron w Google i w sitemapie).
 export async function getStaticPaths() {
-  const names = {
-    'psychologia-rynku': 'Psychologia rynku',
-    'bitcoin-i-krypto': 'Bitcoin i krypto',
-    'mechanizmy-rynku': 'Mechanizmy rynku',
-    'felietony': 'Felietony'
-  };
-
-  return Object.entries(names).map(([category, name]) => ({
-    params: { category },
-    props: { category, name }
-  }));
+  const articles = await getCollection('articles');
+  return CATEGORIES
+    .map((cat) => ({
+      cat,
+      posts: articles
+        .filter((p) => p.data.category === cat.name)
+        .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()),
+    }))
+    .filter(({ posts }) => posts.length > 0)
+    .map(({ cat, posts }) => ({ params: { category: cat.slug }, props: { cat, posts } }));
 }
 
-const { category, name } = Astro.props;
-
-const posts = (await getCollection('articles'))
-  .filter(p => p.data.category === name)
-  .sort((a, b) =>
-    b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
-  );
+const { cat, posts } = Astro.props;
 ---
 
-<BaseLayout title={`${name} — CRYPTOMIND`}>
+<BaseLayout title={`${cat.name} — ${SITE_NAME}`} description={cat.description}>
   <section class="listing-page wrap">
     <a class="back-link" href="/">← STRONA GŁÓWNA</a>
     <span class="eyebrow">ARCHIWUM / KATEGORIA</span>
-    <h1>{name}<em>.</em></h1>
+    <h1>{cat.name}<em>.</em></h1>
     <p class="listing-intro">
       Teksty, które pomagają zrozumieć, co dzieje się pod powierzchnią rynku.
     </p>
@@ -40,8 +35,5 @@ const posts = (await getCollection('articles'))
         <ArticleCard article={article} index={i} />
       ))}
     </div>
-    {posts.length === 0 && (
-      <p>Artykuły w tej kategorii pojawią się wkrótce.</p>
-    )}
   </section>
 </BaseLayout>

@@ -1,6 +1,8 @@
-# CRYPTOMIND — blog o krypto i psychologii rynku
+# POZA WYKRESEM — magazyn o krypto i psychologii rynku
 
-Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez bazy danych i bez płatnego CMS. Gotowy do wdrożenia na Cloudflare Pages.
+> Dawniej robocza nazwa CRYPTOMIND (repozytorium i adres workers.dev pozostały bez zmian).
+
+Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez bazy danych i bez płatnego CMS. Wdrażany na Cloudflare Workers (static assets): https://cryptomind.hiddennick24.workers.dev
 
 ## Co jest w projekcie
 
@@ -9,8 +11,8 @@ Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez b
 - kategorie: Psychologia rynku, Bitcoin i krypto, Mechanizmy rynku, Felietony;
 - strony artykułów generowane z Markdown;
 - SEO: title, description, canonical, sitemap, robots.txt i Open Graph basics;
-- przykładowe artykuły oraz pola `xPosts` na propozycje postów do X;
-- workflow GitHub Actions, który może co noc tworzyć szkic artykułu i 8 propozycji postów X, a następnie otwiera PR do ręcznej akceptacji.
+- przykładowe artykuły oraz pola `xPosts` na propozycje postów do X (pole wewnętrzne — nie jest wyświetlane na stronie);
+- szkic skryptu `scripts-generate-draft.mjs` do generowania szkiców AI (NIEAKTYWNY — workflow GitHub Actions nie jest jeszcze dodany).
 
 ## Uruchomienie lokalne
 
@@ -52,8 +54,11 @@ Treść artykułu w Markdown...
 ```
 
 Dozwolone kategorie: `Psychologia rynku`, `Bitcoin i krypto`, `Mechanizmy rynku`, `Felietony`.
+Lista kategorii (nazwy, slugi, kolory, ikony, opisy) jest w jednym miejscu: `src/config/site.ts`.
+Strona kategorii i pozycja w menu pojawiają się automatycznie, gdy kategoria ma co najmniej jeden artykuł.
+Adres artykułu = nazwa pliku (`nowy-tekst.md` → `/artykuly/nowy-tekst/`). Po publikacji nie zmieniaj nazwy pliku; jeśli musisz, dodaj przekierowanie w `public/_redirects`.
 
-## Darmowe wdrożenie na Cloudflare Pages
+## Wdrożenie (historyczna instrukcja dla Cloudflare Pages — obecnie projekt działa na Workers)
 
 1. Utwórz konto Cloudflare: https://dash.cloudflare.com/sign-up
 2. Utwórz repozytorium na GitHub i wgraj zawartość tego folderu.
@@ -68,7 +73,7 @@ Dozwolone kategorie: `Psychologia rynku`, `Bitcoin i krypto`, `Mechanizmy rynku`
 
 Przy kolejnych zmianach w repozytorium Cloudflare automatycznie przebuduje i opublikuje stronę.
 
-## Automatyzacja AI — od początku, ale z kontrolą redakcyjną
+## Automatyzacja AI — PLAN (jeszcze niewdrożona)
 
 Workflow `.github/workflows/ai-draft.yml` uruchamia się codziennie o 22:15 UTC (zimą 23:15 w Polsce; latem 00:15). Możesz zmienić cron na własną godzinę.
 
@@ -91,4 +96,4 @@ Aby go włączyć:
 
 ## Zmiana nazwy i domeny
 
-Robocza nazwa to CRYPTOMIND. Przed publicznym uruchomieniem sprawdź dostępność nazwy i domeny oraz zmień `site` w `astro.config.mjs` na docelowy adres. Zaktualizuj też adres w `src/pages/robots.txt.ts`.
+Nazwa serwisu: `SITE_NAME` w `src/config/site.ts`. Adres: `SITE_URL` w `astro.config.mjs` — canonical, sitemap i robots.txt generują się z niego automatycznie.

@@ -1,11 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-import { CATEGORIES, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from '../config/site';
+import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, SITE_SLOGAN_ALT, navHref } from '../config/site';
+import { getArticles, visibleNav } from '../lib/articles';
 const { title = `${SITE_NAME} — ${SITE_TAGLINE}`, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Menu pokazuje tylko kategorie, w których są artykuły (puste kategorie nie mają stron).
-const usedCategories = new Set((await getCollection('articles')).map((a) => a.data.category));
-const navCategories = CATEGORIES.filter((c) => usedCategories.has(c.name));
+// Menu pokazuje tylko pozycje, które mają artykuły (konfiguracja: src/config/site.ts → NAV).
+const nav = visibleNav(await getArticles());
 const [brandFirst, ...brandRest] = SITE_NAME.split(' ');
 import '../styles.css';
 ---
@@ -20,10 +19,10 @@ import '../styles.css';
   <slot name="head" />
 </head>
 <body>
-  <div class="topline"><span>NOTATKI Z RYNKU</span><span class="topline-right">MYŚL SAMODZIELNIE. SPRAWDZAJ ŹRÓDŁA.</span></div>
+  <div class="topline"><span>NOTATKI Z RYNKU</span><span class="topline-right">{SITE_SLOGAN_ALT.toUpperCase()}</span></div>
   <header class="site-header wrap">
     <a class="brand" href="/" aria-label={`${SITE_NAME} — strona główna`}><span class="brand-mark">P<span>.</span></span><span class="brand-name">{brandFirst} <span>{brandRest.join(' ')}</span><small>PSYCHOLOGIA RYNKU</small></span></a>
-    <nav id="site-nav">{navCategories.map((c) => <a href={`/kategoria/${c.slug}/`}>{c.navLabel}</a>)}<a href="/o-projekcie/">O projekcie</a></nav>
+    <nav id="site-nav">{nav.map((item) => <a href={navHref(item)}>{item.label}</a>)}<a href="/o-projekcie/">O projekcie</a></nav>
     <a class="header-cta" href="/#najnowsze">Czytaj świadomie <span>↗</span></a>
     <button class="menu-toggle" aria-label="Otwórz menu" aria-controls="site-nav" aria-expanded="false">☰</button>
   </header>

@@ -2,6 +2,11 @@
 title: "Efekt tłumu: kiedy opinia większości zastępuje własne myślenie"
 description: "W krypto społeczność potrafi dawać poczucie bezpieczeństwa. Ale popularność przekonania nie jest dowodem jego prawdziwości."
 category: "Psychologia rynku"
+format: "analiza"
+tags:
+  - psychologia-tlumu
+  - zachowania-stadne
+  - bledy-poznawcze
 publishedAt: 2026-12-02
 readTime: "5 min"
 featured: false

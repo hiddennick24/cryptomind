@@ -1,13 +1,27 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE_NAME, getCategory } from '../../config/site';
-export async function getStaticPaths(){const posts=await getCollection('articles');return posts.map(post=>({params:{slug:post.id},props:{post}}));}
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE_NAME, FORMATS, getCategory } from '../../config/site';
+import { getArticles, readingTime, relatedArticles, tagsWithPages, tagName } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  const tagPages = new Set(tagsWithPages(all).keys());
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedArticles(post, all), tagPages } }));
+}
+
 // xPosts celowo nie są renderowane — to wewnętrzne notatki redakcyjne.
-const {post}=Astro.props;const {Content}=await render(post);const {title,description,category,publishedAt,readTime,author,sources}=post.data;
-const cat=getCategory(category);
-const date=publishedAt.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
+const { post, related, tagPages } = Astro.props;
+const { Content } = await render(post);
+const { title, description, category, format, tags, publishedAt, updatedAt, author, sources } = post.data;
+const cat = getCategory(category);
+const fmt = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <BaseLayout title={`${title} — ${SITE_NAME}`} description={description}>
-  <article class="article-page wrap"><a class="back-link" href="/">← WRÓĆ NA STRONĘ GŁÓWNĄ</a><header class="article-header"><a class={`category ${cat.color}`} href={`/kategoria/${cat.slug}/`}>{category}</a><h1>{title}</h1><p class="article-deck">{description}</p><div class="article-byline"><span>{author}</span><time datetime={publishedAt.toISOString()}>{date}</time><span>{readTime} czytania</span></div></header><div class="article-cover"><span class="cover-symbol">{cat.icon}</span><span class="cover-caption">{SITE_NAME} / FIELD NOTES</span></div><div class="article-layout"><aside class="article-aside"><span class="mono">W TYM TEKŚCIE</span><a href="#tekst">Przejdź do artykułu ↓</a><a href={`/kategoria/${cat.slug}/`}>Więcej: {category} ↗</a><span class="aside-disclaimer">Materiał edukacyjny. Nie stanowi rekomendacji inwestycyjnej.</span></aside><div class="prose" id="tekst"><Content />{sources.length>0&&<div class="sources"><h3>Źródła i dalsza lektura</h3><ul>{sources.map(s=><li><a href={s} target="_blank" rel="noopener noreferrer">{s}</a></li>)}</ul></div>}</div></div></article>
+  <article class="article-page wrap"><a class="back-link" href="/">← WRÓĆ NA STRONĘ GŁÓWNĄ</a><header class="article-header"><a class={`category ${cat.color}`} href={`/kategoria/${cat.slug}/`}>{category}</a>{format !== 'analiza' && <span class="category format-label"> / {FORMATS[format]}</span>}<h1>{title}</h1><p class="article-deck">{description}</p><div class="article-byline"><span>{author}</span><time datetime={publishedAt.toISOString()}>{fmt(publishedAt)}</time>{updatedAt && <span>Aktualizacja: <time datetime={updatedAt.toISOString()}>{fmt(updatedAt)}</time></span>}<span>{readingTime(post)} czytania</span></div>
+    {tags.length > 0 && <div class="tag-list">{tags.map((t) => tagPages.has(t) ? <a href={`/temat/${t}/`}>{tagName(t)}</a> : <span>{tagName(t)}</span>)}</div>}
+  </header><div class="article-cover"><span class="cover-symbol">{cat.icon}</span><span class="cover-caption">{SITE_NAME} / FIELD NOTES</span></div><div class="article-layout"><aside class="article-aside"><span class="mono">W TYM TEKŚCIE</span><a href="#tekst">Przejdź do artykułu ↓</a><a href={`/kategoria/${cat.slug}/`}>Więcej: {category} ↗</a><span class="aside-disclaimer">Materiał edukacyjny. Nie stanowi rekomendacji inwestycyjnej.</span></aside><div class="prose" id="tekst"><Content />{sources.length>0&&<div class="sources"><h3>Źródła i dalsza lektura</h3><ul>{sources.map(s=><li><a href={s} target="_blank" rel="noopener noreferrer">{s}</a></li>)}</ul></div>}</div></div>
+    {related.length > 0 && <section class="related"><div class="section-heading"><div><span class="eyebrow">CZYTAJ TAKŻE</span><h2>Powiązane <em>teksty.</em></h2></div></div><div class="article-grid">{related.map((a, i) => <ArticleCard article={a} index={i} />)}</div></section>}
+  </article>
 </BaseLayout>

@@ -1,7 +1,11 @@
 ---
 title: "Wykres pokazuje cenę. Narracja mówi ludziom, co mają o niej myśleć"
 description: "Dlaczego historie o rewolucji, adopcji i łatwym bogactwie potrafią wpływać na nastroje równie mocno jak same dane rynkowe."
-category: "Felietony"
+category: "Perspektywa i felietony"
+format: "felieton"
+tags:
+  - narracje-rynkowe
+  - psychologia-tlumu
 publishedAt: 2026-11-30
 readTime: "4 min"
 featured: false

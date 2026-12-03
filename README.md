@@ -1,4 +1,4 @@
-# POZA WYKRESEM — magazyn o krypto i psychologii rynku
+# POZA WYKRESEM — niezależny magazyn o psychologii rynku
 
 > Dawniej robocza nazwa CRYPTOMIND (repozytorium i adres workers.dev pozostały bez zmian).
 
@@ -32,31 +32,33 @@ npm run build
 npm run preview
 ```
 
-## Dodawanie artykułu ręcznie
+## Jak dodać artykuł (bez dotykania kodu)
 
-Dodaj plik Markdown do `src/content/articles/`, np. `nowy-tekst.md`:
+1. Skopiuj `szablony/artykul.md` do `src/content/articles/`.
+2. Nazwij plik tak, jak ma wyglądać adres: `inflacja-a-emocje.md` → `/artykuly/inflacja-a-emocje/`
+   (małe litery, bez polskich znaków, myślniki). Po publikacji nie zmieniaj nazwy pliku.
+3. Wypełnij pola na górze pliku (opisane w szablonie) i napisz tekst.
+4. Ustaw `draft: false`, gdy tekst jest gotowy do publikacji.
 
-```yaml
----
-title: "Tytuł artykułu"
-description: "Opis do wyników wyszukiwania, najlepiej do 160 znaków."
-category: "Psychologia rynku"
-publishedAt: 2026-12-03
-readTime: "5 min"
-featured: false
-xPosts:
-  - "Propozycja krótkiego wpisu na X."
-sources:
-  - "https://example.com/źródło"
----
+Strona sama: doda tekst na stronę główną i do działu, pokaże dział w menu (jeśli był pusty),
+utworzy strony tematów, policzy czas czytania i dobierze „Czytaj także”.
+Jeśli pole jest wypełnione źle (np. nieistniejący dział albo temat), publikacja się zatrzyma z komunikatem — błąd nie trafi na stronę.
 
-Treść artykułu w Markdown...
-```
+## Gdzie co się ustawia
 
-Dozwolone kategorie: `Psychologia rynku`, `Bitcoin i krypto`, `Mechanizmy rynku`, `Felietony`.
-Lista kategorii (nazwy, slugi, kolory, ikony, opisy) jest w jednym miejscu: `src/config/site.ts`.
-Strona kategorii i pozycja w menu pojawiają się automatycznie, gdy kategoria ma co najmniej jeden artykuł.
-Adres artykułu = nazwa pliku (`nowy-tekst.md` → `/artykuly/nowy-tekst/`). Po publikacji nie zmieniaj nazwy pliku; jeśli musisz, dodaj przekierowanie w `public/_redirects`.
+| Co | Plik |
+|---|---|
+| Nazwa, hasła, misja, działy, menu, formy tekstów | `src/config/site.ts` |
+| Lista tematów (tagów) | `src/config/tags.ts` |
+| Adres strony (domena) | `astro.config.mjs` → `SITE_URL` |
+| Przekierowania starych adresów | `public/_redirects` |
+
+### Adresy
+
+- artykuł: `/artykuly/<nazwa-pliku>/`
+- dział: `/kategoria/<slug>/` (np. `psychologia-rynku`, `makroekonomia`)
+- strona zbiorcza z menu: `/dzial/rynki-i-gospodarka/`
+- temat: `/temat/<klucz>/` (powstaje od 2 artykułów z tym tematem)
 
 ## Wdrożenie (historyczna instrukcja dla Cloudflare Pages — obecnie projekt działa na Workers)
 

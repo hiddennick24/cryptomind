@@ -16,7 +16,7 @@ Nowoczesny, statyczny portal po polsku zbudowany na Astro. Bez WordPressa, bez b
 
 ## Uruchomienie lokalne
 
-Wymagany Node.js 20.3+ (zalecany 22).
+Wymagany Node.js 22.12+ (zalecany 24; wersja dla Cloudflare w pliku `.node-version`).
 
 ```bash
 npm install

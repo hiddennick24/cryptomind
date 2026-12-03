@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { CATEGORY_NAMES, FORMAT_KEYS, SITE_NAME } from './config/site';
 import { TAG_KEYS } from './config/tags';
@@ -24,7 +25,7 @@ const articles = defineCollection({
     author: z.string().default(`Redakcja ${SITE_NAME}`),
     // xPosts: wewnętrzne propozycje wpisów do X — NIE są wyświetlane na stronie.
     xPosts: z.array(z.string()).default([]),
-    sources: z.array(z.string().url('Źródło musi być pełnym adresem URL (https://...).')).default([]),
+    sources: z.array(z.url('Źródło musi być pełnym adresem URL (https://...).')).default([]),
   }),
 });
 export const collections = { articles };

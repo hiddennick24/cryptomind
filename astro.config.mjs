@@ -34,5 +34,7 @@ export default defineConfig({
       },
     }),
   ],
-  build: { format: 'directory' }
+  build: { format: 'directory' },
+  // Astro 7 domyślnie usuwa spacje między elementami (np. „POZA <span>WYKRESEM</span>”) — zostajemy przy dotychczasowym zachowaniu.
+  compressHTML: true
 });

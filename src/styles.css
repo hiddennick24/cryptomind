@@ -25,3 +25,4 @@
 .article-header>.category{display:inline-block;padding-block:12px;margin-block:-12px}
 .text-link{display:inline-block;padding-block:12px;margin-block:-12px}
 @media(max-width:620px){.tag-list a,.tag-list span{padding:10px 11px}.article-aside a{padding-block:8px}}
+.article-card h2{font-size:18px;line-height:1.35;letter-spacing:-.03em;margin:12px 0 8px}

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { SITE_NAME, FORMATS, getCategory } from '../../config/site';
 import { getArticles, readingTime, relatedArticles, tagsWithPages, tagName } from '../../lib/articles';
+import { breadcrumbs, organization, abs, DEFAULT_OG_IMAGE } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const all = await getArticles();
@@ -14,11 +15,34 @@ export async function getStaticPaths() {
 // xPosts celowo nie są renderowane — to wewnętrzne notatki redakcyjne.
 const { post, related, tagPages } = Astro.props;
 const { Content } = await render(post);
-const { title, description, category, format, tags, publishedAt, updatedAt, author, sources } = post.data;
+const { title, seoTitle, description, category, format, tags, publishedAt, updatedAt, author, sources } = post.data;
 const cat = getCategory(category);
+const site = Astro.site;
+const url = abs(`/artykuly/${post.id}/`, site);
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title.slice(0, 110),
+    description,
+    url,
+    mainEntityOfPage: url,
+    image: [abs(DEFAULT_OG_IMAGE, site)],
+    datePublished: publishedAt.toISOString(),
+    dateModified: (updatedAt ?? publishedAt).toISOString(),
+    inLanguage: 'pl-PL',
+    articleSection: category,
+    keywords: tags.map((t) => tagName(t)).join(', '),
+    wordCount: words,
+    author: author.startsWith('Redakcja') ? organization(site) : { '@type': 'Person', name: author },
+    publisher: organization(site),
+  },
+  breadcrumbs([['Strona główna', '/'], [category, `/kategoria/${cat.slug}/`], [title]], site),
+];
 const fmt = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<BaseLayout title={`${title} — ${SITE_NAME}`} description={description}>
+<BaseLayout title={title} seoTitle={seoTitle} description={description} jsonLd={jsonLd} article={{ publishedAt, updatedAt, section: category, tags: tags.map((t) => tagName(t)) }}>
   <article class="article-page wrap"><a class="back-link" href="/">← WRÓĆ NA STRONĘ GŁÓWNĄ</a><header class="article-header"><a class={`category ${cat.color}`} href={`/kategoria/${cat.slug}/`}>{category}</a>{format !== 'analiza' && <span class="category format-label"> / {FORMATS[format]}</span>}<h1>{title}</h1><p class="article-deck">{description}</p><div class="article-byline"><span>{author}</span><time datetime={publishedAt.toISOString()}>{fmt(publishedAt)}</time>{updatedAt && <span>Aktualizacja: <time datetime={updatedAt.toISOString()}>{fmt(updatedAt)}</time></span>}<span>{readingTime(post)} czytania</span></div>
     {tags.length > 0 && <div class="tag-list">{tags.map((t) => tagPages.has(t) ? <a href={`/temat/${t}/`}>{tagName(t)}</a> : <span>{tagName(t)}</span>)}</div>}
   </header><div class="article-cover"><span class="cover-symbol">{cat.icon}</span><span class="cover-caption">{SITE_NAME} / FIELD NOTES</span></div><div class="article-layout"><aside class="article-aside"><span class="mono">W TYM TEKŚCIE</span><a href="#tekst">Przejdź do artykułu ↓</a><a href={`/kategoria/${cat.slug}/`}>Więcej: {category} ↗</a><span class="aside-disclaimer">Materiał edukacyjny. Nie stanowi rekomendacji inwestycyjnej.</span></aside><div class="prose" id="tekst"><Content />{sources.length>0&&<div class="sources"><h3>Źródła i dalsza lektura</h3><ul>{sources.map(s=><li><a href={s} target="_blank" rel="noopener noreferrer">{s}</a></li>)}</ul></div>}</div></div>

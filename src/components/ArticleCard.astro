@@ -1,7 +1,7 @@
 ---
 import { getCategory } from '../config/site';
 import { readingTime } from '../lib/articles';
-const { article, index = 0 } = Astro.props;
+const { article, index = 0, as: Heading = 'h3' } = Astro.props;
 const { title, description, category, publishedAt } = article.data;
 const date = publishedAt.toLocaleDateString('pl-PL',{day:'2-digit',month:'long',year:'numeric'});
 const cat = getCategory(category);
@@ -9,6 +9,6 @@ const cat = getCategory(category);
 <a class={`article-card card-${index % 3}`} href={`/artykuly/${article.id}/`}>
   <div class="card-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-core">{cat.icon}</span><span class="art-index">PW / {String(index+1).padStart(2,'0')}</span></div>
   <div class="card-meta"><span class={`category ${cat.color}`}>{category}</span><span>{readingTime(article)}</span></div>
-  <h3>{title}</h3><p>{description}</p>
+  <Heading>{title}</Heading><p>{description}</p>
   <div class="card-bottom"><time datetime={publishedAt.toISOString()}>{date}</time><span class="read-arrow">↗</span></div>
 </a>

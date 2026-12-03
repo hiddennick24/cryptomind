@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_NAME, SITE_MISSION } from '../config/site';
+import { breadcrumbs } from '../lib/seo';
 ---
-<BaseLayout title={`O projekcie — ${SITE_NAME}`} description={`${SITE_MISSION} ${SITE_NAME} — niezależny magazyn analityczny o psychologii rynku, mechanizmach finansowych i gospodarce.`}>
+<BaseLayout title="O projekcie" jsonLd={breadcrumbs([['Strona główna','/'],['O projekcie']], Astro.site)} description={`${SITE_MISSION} ${SITE_NAME} — niezależny magazyn analityczny o psychologii rynku, mechanizmach finansowych i gospodarce.`}>
   <section class="about-page wrap">
     <a class="back-link" href="/">← STRONA GŁÓWNA</a>
     <span class="eyebrow">NASZA MISJA / {SITE_NAME}</span>

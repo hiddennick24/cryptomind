@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { SITE_NAME } from '../../config/site';
 import { getArticles, tagsWithPages, tagName } from '../../lib/articles';
+import { breadcrumbs } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const tags = tagsWithPages(await getArticles());
@@ -14,14 +15,14 @@ const { tag, posts } = Astro.props;
 const name = tagName(tag);
 ---
 
-<BaseLayout title={`${name} — temat — ${SITE_NAME}`} description={`Artykuły ${SITE_NAME} na temat: ${name}. Psychologia rynku, mechanizmy i decyzje inwestycyjne.`}>
+<BaseLayout title={`Temat: ${name}`} jsonLd={breadcrumbs([['Strona główna','/'],[`Temat: ${name}`]], Astro.site)} description={`Artykuły ${SITE_NAME} na temat: ${name}. Psychologia rynku, mechanizmy i decyzje inwestycyjne.`}>
   <section class="listing-page wrap">
     <a class="back-link" href="/">← STRONA GŁÓWNA</a>
     <span class="eyebrow">TEMAT</span>
     <h1>{name}<em>.</em></h1>
     <p class="listing-intro">Teksty z różnych działów połączone jednym tematem.</p>
     <div class="article-grid">
-      {posts.map((article, i) => <ArticleCard article={article} index={i} />)}
+      {posts.map((article, i) => <ArticleCard article={article} index={i} as="h2" />)}
     </div>
   </section>
 </BaseLayout>

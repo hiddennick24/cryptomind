@@ -9,6 +9,7 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string().min(10, 'Tytuł jest za krótki.'),
+    seoTitle: z.string().max(65, 'Tytuł dla Google: maks. 65 znaków.').optional(), // krótszy tytuł do Google (opcjonalny)
     description: z.string().min(50, 'Opis jest za krótki (min. 50 znaków).').max(170, 'Opis jest za długi — Google utnie go po ok. 160 znakach.'),
     category: z.enum(CATEGORY_NAMES),
     format: z.enum(FORMAT_KEYS).default('analiza'),

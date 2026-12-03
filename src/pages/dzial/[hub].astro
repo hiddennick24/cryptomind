@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { NAV, SITE_NAME } from '../../config/site';
 import { getArticles, articlesInCategory, articlesInNav, navCategories } from '../../lib/articles';
+import { breadcrumbs } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const all = await getArticles();
@@ -22,7 +23,7 @@ const { item, sections } = Astro.props;
 const description = 'description' in item ? item.description : undefined;
 ---
 
-<BaseLayout title={`${item.label} — ${SITE_NAME}`} description={description}>
+<BaseLayout title={item.label} jsonLd={breadcrumbs([['Strona główna','/'],[item.label]], Astro.site)} description={description}>
   <section class="listing-page wrap">
     <a class="back-link" href="/">← STRONA GŁÓWNA</a>
     <span class="eyebrow">DZIAŁ</span>

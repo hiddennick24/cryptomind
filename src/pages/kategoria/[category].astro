@@ -1,0 +1,6 @@
+---
+import { getCollection } from 'astro:content';import BaseLayout from '../../layouts/BaseLayout.astro';import ArticleCard from '../../components/ArticleCard.astro';
+const names={'psychologia-rynku':'Psychologia rynku','bitcoin-i-krypto':'Bitcoin i krypto','mechanizmy-rynku':'Mechanizmy rynku','felietony':'Felietony'};export async function getStaticPaths(){return Object.keys(names).map(category=>({params:{category},props:{category}}));}
+const {category}=Astro.props;const name=names[category];const posts=(await getCollection('articles')).filter(p=>p.data.category===name).sort((a,b)=>b.data.publishedAt.valueOf()-a.data.publishedAt.valueOf());
+---
+<BaseLayout title={`${name} — CRYPTOMIND`}><section class="listing-page wrap"><a class="back-link" href="/">← STRONA GŁÓWNA</a><span class="eyebrow">ARCHIWUM / KATEGORIA</span><h1>{name}<em>.</em></h1><p class="listing-intro">Teksty, które pomagają zrozumieć, co dzieje się pod powierzchnią rynku.</p><div class="article-grid">{posts.map((article,i)=><ArticleCard article={article} index={i}/>)}</div>{posts.length===0&&<p>Artykuły w tej kategorii pojawią się wkrótce.</p>}</section></BaseLayout>

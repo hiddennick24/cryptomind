@@ -1,0 +1,30 @@
+---
+const { title = 'CRYPTOMIND — psychologia rynku krypto', description = 'Kryptowaluty bez szumu. Psychologia inwestowania, mechanizmy rynku i niezależne spojrzenie.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+import '../styles.css';
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#080b12" /><meta property="og:site_name" content="CRYPTOMIND" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <div class="topline"><span>NOTATKI Z RYNKU</span><span class="topline-right">MYŚL SAMODZIELNIE. SPRAWDZAJ ŹRÓDŁA.</span></div>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="CRYPTOMIND — strona główna"><span class="brand-mark">C<span>.</span></span><span class="brand-name">CRYPTO<span>MIND</span><small>PSYCHOLOGIA RYNKU</small></span></a>
+    <nav><a href="/#psychologia">Psychologia</a><a href="/#rynek">Rynek</a><a href="/#felietony">Felietony</a><a href="/o-projekcie/">O projekcie</a></nav>
+    <a class="header-cta" href="/#newsletter">Czytaj świadomie <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+  </header>
+  <main><slot /></main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark">C<span>.</span></span><span class="brand-name">CRYPTO<span>MIND</span><small>PSYCHOLOGIA RYNKU</small></span></a><p>Kryptowaluty bez szumu. Myślenie ponad emocjami.</p><div class="footer-bottom"><span>© {new Date().getFullYear()} CRYPTOMIND</span><span>Treści edukacyjne i publicystyczne. To nie jest porada inwestycyjna.</span></div></div></footer>
+  <script is:inline>
+    const toggle=document.querySelector('.menu-toggle'); const nav=document.querySelector('.site-header nav');
+    toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths(){const posts=await getCollection('articles');return posts.map(post=>({params:{slug:post.id},props:{post}}));}
+const {post}=Astro.props;const {Content}=await render(post);const {title,description,category,publishedAt,readTime,author,xPosts,sources}=post.data;
+const date=publishedAt.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
+---
+<BaseLayout title={`${title} — CRYPTOMIND`} description={description}>
+  <article class="article-page wrap"><a class="back-link" href="/">← WRÓĆ NA STRONĘ GŁÓWNĄ</a><header class="article-header"><span class="category violet">{category}</span><h1>{title}</h1><p class="article-deck">{description}</p><div class="article-byline"><span>{author}</span><span>{date}</span><span>{readTime} czytania</span></div></header><div class="article-cover"><span class="cover-symbol">{category==='Bitcoin i krypto'?'₿':category==='Psychologia rynku'?'Ψ':'◈'}</span><span class="cover-caption">CRYPTOMIND / FIELD NOTES</span></div><div class="article-layout"><aside class="article-aside"><span class="mono">W TYM TEKŚCIE</span><a href="#tekst">Przejdź do artykułu ↓</a><span class="aside-disclaimer">Materiał edukacyjny. Nie stanowi rekomendacji inwestycyjnej.</span></aside><div class="prose" id="tekst"><Content />{sources.length>0&&<div class="sources"><h3>Źródła i dalsza lektura</h3><ul>{sources.map(s=><li><a href={s} target="_blank" rel="noopener noreferrer">{s}</a></li>)}</ul></div>}{xPosts.length>0&&<div class="share-box"><strong>Pomysły na posty X</strong>{xPosts.map(p=><p>{p}</p>)}</div>}</div></div></article>
+</BaseLayout>
